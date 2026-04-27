@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Main App Layout -->
+    <div id="app-layout" class="app-layout">
+        
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="brand">
+                <div class="logo-icon teal-bg"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <span class="brand-text">WealthWise</span>
+            </div>
+            <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand sidebar-brand">
+                <div class="brand-logo-text">
+                    <div class="logo-icon teal-bg"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <span class="brand-text">WealthWise</span>
+                </div>
+                <button id="sidebar-close-btn" class="sidebar-close-btn hidden-desktop"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#" data-view="view-home"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#" data-view="view-profile"><i class="fa-regular fa-user"></i> Profile</a></li>
+                <li><a href="#" data-view="view-expenses"><i class="fa-solid fa-receipt"></i> Expenses</a></li>
+                <li><a href="#" data-view="view-calendar"><i class="fa-solid fa-calendar"></i> Calendar</a></li>
+                <li><a href="#" data-view="view-chatbot"><i class="fa-solid fa-robot"></i> Chatbot</a></li>
+                <li><a href="#" data-view="view-dashboard"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+                <li><a href="#" data-view="view-analysis"><i class="fa-solid fa-chart-pie"></i> Analysis</a></li>
+                <li><a href="#" data-view="view-invest"><i class="fa-solid fa-piggy-bank"></i> Invest</a></li>
+                <li><a href="#" data-view="view-simulate"><i class="fa-solid fa-chart-line"></i> Simulate</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" onclick="logoutApp()" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Views Container -->
+            <div class="views-wrapper">
+                
+                <!-- HOME VIEW -->
+                <section id="view-home" class="view-section active">
+                    <div id="landing-page" class="landing-page" style="min-height: auto; border-radius: var(--radius-lg); padding: 4rem 2rem; position: relative; overflow: hidden; margin-top: 1rem;">
+                        <main class="landing-hero" style="padding: 0; min-height: 50vh;">
+                            <div class="hero-content" style="text-align: center; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
+                                <div class="brand" style="margin-bottom: 2rem; justify-content: center;">
+                                    <div class="logo-icon teal-bg" style="color: white;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                                    <span class="brand-text" style="font-size: 1.5rem;">WealthWise</span>
+                                </div>
+                                <h1 class="hero-title" style="font-size: 3rem; margin-bottom: 1.5rem;">Take Control of Your<br><span class="teal-text">Financial Future</span></h1>
+                                <p class="hero-subtitle" style="margin: 0 auto 2.5rem auto;">Track expenses, understand your spending behavior, and get personalized investment recommendations — all in one place.</p>
+                                <button class="btn-primary mt-2" style="font-size: 1.1rem; padding: 14px 28px;" onclick="document.querySelector('[data-view=\'view-profile\']').click()">Start Your Journey &nbsp; <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </main>
+                    </div>
+                </section>
+
+                <!-- PROFILE VIEW -->
+                <section id="view-profile" class="view-section hidden">
+                    <!-- Auth Form Container -->
+                    <div id="auth-container" class="form-container auth-form-container">
+                        <h2 id="authTitle">Log In</h2>
+                        <p class="text-secondary mb-4" id="authSubtitle">Welcome back! Please enter your details.</p>
+
+                        <form id="authForm" class="standard-form">
+                            <div class="form-group">
+                                <label for="authEmail">Email *</label>
+                                <input type="email" id="authEmail" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="authPassword">Password *</label>
+                                <input type="password" id="authPassword" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn-primary w-100 mt-2" id="authSubmitBtn">Log In</button>
+                        </form>
+                        <p class="mt-4 text-center" style="font-size: 0.9rem;">
+                            <span id="authToggleText">Don't have an account?</span> 
+                            <a href="#" id="authToggleLink" class="teal-text" style="font-weight: 500; text-decoration: none;">Sign Up</a>
+                        </p>
+                    </div>
+
+                    <div id="profile-details-container" class="form-container profile-form-container hidden">
+                        <h2>Financial Profile</h2>
+                        <p class="text-secondary mb-4">Tell us about your finances to get personalized insights.</p>
+
+                        <form id="profileForm" class="standard-form">
+                            <div class="form-group">
+                                <label for="profileName">Your Name *</label>
+                                <input type="text" id="profileName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileIncome">Monthly Income (₹) *</label>
+                                <input type="number" id="profileIncome" value="50000" required>
+                            </div>
+                            <button type="submit" class="btn-primary w-100 mt-2">Save & Continue</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- EXPENSES VIEW -->
+                <section id="view-expenses" class="view-section hidden">
+                    <h2>Expenses</h2>
+                    <p class="text-secondary mt-2">Log your monthly spending by category.</p>
+                    
+                    <div class="white-card mt-4 p-0 border-0">
+                        <!-- Horizontal Form -->
+                        <form id="addExpenseForm" class="expense-inline-form">
+                            <div class="form-group flex-1">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option value="Food" selected>🍕 Food</option>
+                                    <option value="Rent">🏠 Rent</option>
+                                    <option value="Travel">✈️ Travel</option>
+                                    <option value="Bills">🧾 Bills</option>
+                                    <option value="Shopping">🛍️ Shopping</option>
+                                    <option value="Entertainment">🎮 Entertainment</option>
+                                    <option value="Others">📦 Others</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="amount">Amount (₹)</label>
+                                <input type="number" id="amount" step="0.01" placeholder="500" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="expenseDate">Date</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <div class="form-group flex-2">
+                                <label for="description">Description</label>
+                                <input type="text" id="description" placeholder="Optional note">
+                            </div>
+                            <div class="form-group button-group">
+                                <button type="submit" class="btn-primary">+ Add</button>
+                            </div>
+                        </form>
+                        
+                        <!-- List Container -->
+                        <div class="expenses-list-container">
+                            <div class="expenses-list" id="expensesList">
+                                <!-- Expenses populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CALENDAR VIEW -->
+                <section id="view-calendar" class="view-section hidden">
+                    <h2>Calendar</h2>
+                    <p class="text-secondary mt-2">View your expenses by date and inspect daily transactions.</p>
+                    <div class="white-card calendar-wrapper mt-4">
+                        <div class="calendar-header">
+                            <button type="button" class="calendar-nav-btn" onclick="previousMonth()"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="calendar-title">
+                                <h3 id="calendarMonthYear">January 2024</h3>
+                            </div>
+                            <button type="button" class="calendar-nav-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid-header">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                        <div class="date-transactions mt-4">
+                            <h3 id="selectedDateTitle">Select a date to view transactions</h3>
+                            <div id="dateTransactionsContainer" class="date-transactions-list">
+                                <p class="text-secondary">Choose a day on the calendar to see expense details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CHATBOT VIEW -->
+                <section id="view-chatbot" class="view-section hidden">
+                    <h2>Chatbot</h2>
+                    <p class="text-secondary mt-2">Ask the finance assistant anything about your spending, saving, or investing.</p>
+                    <div class="white-card chat-card mt-4">
+                        <div class="chat-window">
+                            <div class="chat-messages" id="chatMessages"></div>
+                        </div>
+                        <form id="chatForm" class="chat-form">
+                            <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
+                            <button type="submit" class="btn-primary">Send</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- DASHBOARD VIEW -->
+                <section id="view-dashboard" class="view-section hidden">
+                    <h2>Dashboard</h2>
+                    <p class="text-secondary mt-2">Your spending vs savings at a glance.</p>
+                    
+                    <!-- Stats Row -->
+                    <div class="dashboard-stats mt-4">
+                        <div class="stat-card bg-green">
+                            <div class="stat-info">
+                                <p>Income</p>
+                                <h3 id="dashIncome">₹0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div class="stat-card bg-orange">
+                            <div class="stat-info">
+                                <p>Expenses</p>
+                                <h3 id="dashExpenses">₹0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        </div>
+                        <div class="stat-card bg-yellow">
+                            <div class="stat-info">
+                                <p>Savings</p>
+                                <h3 id="dashSavings">₹0</h3>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                        </div>
+                        <div class="stat-card bg-white">
+                            <div class="stat-info">
+                                <p>Savings %</p>
+                                <h3 id="dashSavingsPercent">0.0%</h3>
+                            </div>
+                            <div class="stat-icon bg-light"><i class="fa-solid fa-percent"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-grid mt-4">
+                        <div class="white-card">
+                            <h3>Expense Breakdown</h3>
+                            <div class="chart-container mt-3">
+                                <canvas id="expenseDonutChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="white-card">
+                            <h3>Category Spending</h3>
+                            <div class="chart-container mt-3">
+                                <canvas id="categoryBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYSIS VIEW -->
+                <section id="view-analysis" class="view-section hidden">
+                    <h2>Spending Behavior</h2>
+                    <p class="text-secondary mt-2">Understanding your financial personality.</p>
+
+                    <!-- Personality Banner -->
+                    <div class="white-card text-center mt-4 analysis-banner">
+                        <div class="banner-icon" id="analysisIcon">🏆</div>
+                        <h3 id="analysisPersonality">Saver</h3>
+                        <p class="text-secondary mt-2" id="analysisDesc">You're great at saving! You consistently keep a significant portion of your income.</p>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="insights-grid mt-4">
+                        <div class="white-card">
+                            <p class="text-secondary" style="font-size:0.85rem">Savings Rate</p>
+                            <h3 class="mt-2" id="analysisSavingsRate">61.0%</h3>
+                            <p class="mt-2" style="font-size:0.85rem;" id="analysisSavingsRateDesc" class="success-text">Excellent! Above recommended 20%</p>
+                        </div>
+                        <div class="white-card">
+                            <p class="text-secondary" style="font-size:0.85rem">Top Spending</p>
+                            <h3 class="mt-2" id="analysisTopSpending">🏠 Rent</h3>
+                            <p class="mt-2 danger-text" style="font-size:0.85rem;" id="analysisTopSpendingDesc">₹15,000 (77% of expenses)</p>
+                        </div>
+                        <div class="white-card">
+                            <p class="text-secondary" style="font-size:0.85rem">Monthly Savings</p>
+                            <h3 class="mt-2" id="analysisMonthlySavings">₹30,500</h3>
+                            <p class="mt-2 success-text" style="font-size:0.85rem;" id="analysisMonthlySavingsDesc">You're saving money each month!</p>
+                        </div>
+                    </div>
+
+                    <!-- Personalized Tips -->
+                    <div class="white-card mt-4">
+                        <h3 style="font-size:1.1rem;margin-bottom:1rem">💡 Personalized Tips</h3>
+                        <ul class="tips-list text-secondary" id="analysisTipsList">
+                            <li>Excellent saving habits! Consider investing your surplus</li>
+                            <li>Diversify investments across SIP, FD, and mutual funds</li>
+                            <li>Build an emergency fund of 6 months' expenses if you haven't already</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- INVEST VIEW -->
+                <section id="view-invest" class="view-section hidden">
+                    <h2>Investment Recommendations</h2>
+                    <p class="text-secondary mt-2">Personalized suggestions based on your spending behavior.</p>
+
+                    <div class="invest-banner mt-4">
+                        <p style="font-size:0.9rem;opacity:0.9;">Recommended Monthly Investment</p>
+                        <h2 class="mt-1" id="investAmountText" style="font-size:2.5rem;">₹0</h2>
+                        <p class="mt-2" style="font-size:0.9rem;opacity:0.9;" id="investSubText">Based on your savings.</p>
+                    </div>
+
+                    <div class="invest-list mt-4" id="investRecommendationsList">
+                        <!-- Filled by JS -->
+                    </div>
+                </section>
+
+                <!-- SIMULATE VIEW -->
+                <section id="view-simulate" class="view-section hidden">
+                    <h2>Wealth Growth Simulation</h2>
+                    <p class="text-secondary mt-2">See how your investments can grow over time.</p>
+
+                    <!-- Controls -->
+                    <div class="white-card mt-4 simulate-controls">
+                        <div class="form-group flex-1" style="margin-bottom:0;">
+                            <label for="simInvestmentType">Investment Type</label>
+                            <select id="simInvestmentType">
+                                <option value="sip">SIP (Systematic Investment Plan)</option>
+                                <option value="mutualfund">Mutual Funds</option>
+                                <option value="fixeddeposit">Fixed Deposits</option>
+                                <option value="recurringdeposit">Recurring Deposits</option>
+                                <option value="insurance">Insurance Plans</option>
+                                <option value="gold">Gold/Bonds</option>
+                                <option value="stockmarket">Stock Market</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1" style="margin-bottom:0;">
+                            <label for="simMonthly">Monthly Investment (₹)</label>
+                            <input type="number" id="simMonthly" value="5000" min="100" step="100">
+                        </div>
+                        <div class="form-group flex-2" style="margin-bottom:0;">
+                            <label for="simReturn" id="simReturnLabel">Expected Annual Return: 12%</label>
+                            <input type="range" id="simReturn" min="1" max="30" value="12" class="range-slider mt-2">
+                        </div>
+                        <div class="form-group flex-1" style="margin-bottom:0;">
+                            <label>Duration</label>
+                            <div class="duration-buttons mt-2" id="simDurationGroup">
+                                <button type="button" class="btn-duration" data-years="1">1Y</button>
+                                <button type="button" class="btn-duration" data-years="3">3Y</button>
+                                <button type="button" class="btn-duration active" data-years="5">5Y</button>
+                                <button type="button" class="btn-duration" data-years="10">10Y</button>
+                                <button type="button" class="btn-duration" data-years="15">15Y</button>
+                                <button type="button" class="btn-duration" data-years="20">20Y</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="simulate-summary mt-4">
+                        <div class="stat-card bg-white">
+                            <div class="stat-info w-100">
+                                <p>Total Invested</p>
+                                <h3 id="simTotalInvested" style="font-size:1.8rem;font-weight:700;">₹3,00,000</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card bg-green" style="color:white !important;">
+                            <div class="stat-info w-100">
+                                <p style="color:rgba(255,255,255,0.9);">Estimated Value</p>
+                                <h3 id="simEstimatedValue" style="font-size:1.8rem;font-weight:700;">₹3,90,412</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card bg-white">
+                            <div class="stat-info w-100">
+                                <p>Growth</p>
+                                <h3 id="simGrowthAmount" style="font-size:1.8rem;font-weight:700;">₹90,412</h3>
+                                <p class="success-text mt-1" id="simGrowthPercent" style="font-size:0.85rem; font-weight:500;">+30.1%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="white-card mt-4">
+                        <h3>Growth Over Time</h3>
+                        <div class="chart-container mt-3" style="height: 350px;">
+                            <canvas id="simulateLineChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
